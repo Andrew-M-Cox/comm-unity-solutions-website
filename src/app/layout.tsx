@@ -50,7 +50,6 @@ export default function RootLayout({
               <div>
                 <h4 className="text-base font-bold mb-4" style={{ color: '#8ae9d8' }}>Connect</h4>
                 <ul className="space-y-2 text-gray-400">
-                  <li><a href="/blog" className="hover:text-white transition-colors">Blog</a></li>
                   <li><a href="/about" className="hover:text-white transition-colors">About</a></li>
                   <li><a href="/contact" className="hover:text-white transition-colors">Contact</a></li>
                 </ul>

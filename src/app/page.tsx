@@ -1,20 +1,11 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from "next";
-import { categoryMetadata } from '@/lib/categories';
 import SocialLinks from '@/components/SocialLinks';
 
 export const metadata: Metadata = {
   title: "CommUnity Solutions - Church & Faith-Based Communication Intelligence",
   description: "Premier space for progressive protestant church and faith-based non-profit communication intelligence. Consulting, strategy sessions, and expert guidance.",
 };
-
-const blogCategories = Object.entries(categoryMetadata).map(([slug, metadata]) => ({
-  slug,
-  icon: metadata.icon,
-  title: metadata.title,
-  description: metadata.description,
-}));
 
 export default function Home() {
   return (
@@ -32,9 +23,6 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/services" className="btn-primary">
                 Explore Services
-              </Link>
-              <Link href="/blog" className="btn-secondary">
-                Read the Blog
               </Link>
               <a href="#founder" className="btn-secondary">
                 Meet the Founder
@@ -136,57 +124,6 @@ export default function Home() {
                 Learn more →
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Blog Categories Preview */}
-      <section className="py-20 bg-gray-50">
-        <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ color: '#2F3EA4' }}>Explore the Blog</h2>
-            <p className="text-base md:text-lg max-w-3xl mx-auto" style={{ color: '#000000' }}>
-              Expert insights on communication intelligence for progressive churches and faith-based organizations
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogCategories.map((category) => (
-              <Link
-                key={category.slug}
-                href={`/blog/${category.slug}`}
-                className="blog-card group"
-              >
-                <div className="p-6">
-                  <div className="mb-4">
-                    {category.icon.startsWith('/') ? (
-                      <Image 
-                        src={category.icon} 
-                        alt={category.title}
-                        width={64}
-                        height={64}
-                        className="rounded-lg object-cover"
-                        unoptimized
-                      />
-                    ) : (
-                      <span className="text-4xl">{category.icon}</span>
-                    )}
-                  </div>
-                  <h3 className="text-lg font-bold mb-2" style={{ color: '#2F3EA4' }}>
-                    {category.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#000000' }}>
-                    {category.description}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/blog" className="btn-secondary">
-              View All Blog Posts
-            </Link>
           </div>
         </div>
       </section>

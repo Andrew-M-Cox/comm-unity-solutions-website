@@ -26,9 +26,6 @@ export default function Navbar() {
             <Link href="/services" className="text-gray-700 hover:text-primary-600 transition-colors">
               Services
             </Link>
-            <Link href="/blog" className="text-gray-700 hover:text-primary-600 transition-colors">
-              Blog
-            </Link>
             <Link href="/about" className="text-gray-700 hover:text-primary-600 transition-colors">
               About
             </Link>
@@ -75,13 +72,6 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Services
-              </Link>
-              <Link
-                href="/blog"
-                className="text-gray-700 hover:text-primary-600 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Blog
               </Link>
               <Link
                 href="/about"
